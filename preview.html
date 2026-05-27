@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grammar Quest A1-A2 | Listening & Understanding Lab</title>
+  <style>
+    :root{
+      --blue:#1464ff; --dark:#071f52; --cyan:#25c7ff; --yellow:#ffd84d;
+      --orange:#ff8a00; --green:#12b76a; --red:#e3342f; --purple:#7a4dff;
+      --pink:#ff5ca8; --ink:#1f2937; --muted:#667085; --paper:#fffdf6;
+      --soft:#f5f8ff; --shadow:0 18px 38px rgba(7,31,82,.16); --radius:26px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:"Trebuchet MS", Arial, sans-serif; color:var(--ink);
+      background:
+        radial-gradient(circle at 8% 5%, rgba(255,216,77,.45), transparent 26%),
+        radial-gradient(circle at 96% 8%, rgba(122,77,255,.25), transparent 29%),
+        radial-gradient(circle at 84% 86%, rgba(37,199,255,.20), transparent 32%),
+        linear-gradient(135deg,#edf6ff 0%,#fff7dd 48%,#f6efff 100%);
+      min-height:100vh;
+    }
+    .app{max-width:1220px; margin:0 auto; padding:24px}
+    .hero{
+      display:grid; grid-template-columns:1.1fr .9fr; gap:20px; align-items:center;
+      min-height:360px; position:relative; overflow:hidden; border-radius:38px;
+      padding:32px; box-shadow:var(--shadow); background:linear-gradient(135deg,#fff,#eaf3ff);
+      border:4px solid rgba(255,255,255,.85);
+    }
+    .hero:before{
+      content:""; position:absolute; inset:0;
+      background:
+        linear-gradient(135deg, rgba(20,100,255,.07), transparent 40%),
+        radial-gradient(circle at 80% 28%,rgba(255,216,77,.75),transparent 14%),
+        radial-gradient(circle at 92% 78%,rgba(255,92,168,.20),transparent 18%);
+      pointer-events:none;
+    }
+    .hero > *{position:relative; z-index:1}
+    .kicker{font-weight:1000; color:#fff; background:linear-gradient(135deg,var(--blue),var(--purple)); display:inline-block; padding:10px 16px; border-radius:999px; letter-spacing:.4px; box-shadow:0 10px 24px rgba(20,100,255,.25)}
+    h1{font-size:clamp(2.35rem,5.2vw,5.4rem); margin:14px 0 8px; color:var(--dark); line-height:.95; letter-spacing:-2px}
+    .subtitle{font-size:clamp(1.05rem,2vw,1.45rem); line-height:1.35; font-weight:900; color:#344054; margin:0; max-width:770px}
+    .badge-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+    .badge{background:var(--yellow); color:#3d2900; border-radius:999px; padding:10px 14px; font-weight:1000; box-shadow:0 6px 0 rgba(255,138,0,.25)}
+    .badge:nth-child(2){background:#d1fADF;color:#054f31}.badge:nth-child(3){background:#e0e7ff;color:#2d1775}.badge:nth-child(4){background:#ffe4ef;color:#8a124b}
+    .hero-art{
+      min-height:300px; border-radius:34px; position:relative; overflow:hidden; padding:18px;
+      background:linear-gradient(145deg,#2c7dff,#7a4dff 58%,#ff5ca8); color:#fff;
+      box-shadow:inset 0 -60px 90px rgba(0,0,0,.18), 0 16px 30px rgba(122,77,255,.22);
+      display:grid; place-items:center;
+    }
+    .map-card{width:100%; max-width:420px; background:rgba(255,255,255,.94); color:var(--dark); border-radius:30px; padding:18px; box-shadow:0 18px 40px rgba(0,0,0,.18); transform:rotate(-2deg); animation:float 4s ease-in-out infinite}
+    .map-title{font-size:1.55rem; font-weight:1000; text-align:center; margin-bottom:14px}
+    .path{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+    .station{min-height:74px; border-radius:22px; display:grid; place-items:center; text-align:center; font-size:.95rem; font-weight:1000; padding:8px; color:#fff; box-shadow:0 6px 0 rgba(0,0,0,.12)}
+    .station:nth-child(1){background:var(--orange)}.station:nth-child(2){background:var(--blue)}.station:nth-child(3){background:var(--green)}.station:nth-child(4){background:var(--pink)}.station:nth-child(5){background:var(--purple)}.station:nth-child(6){background:#0ba5ec}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+    .spark{position:absolute; font-size:2.2rem; animation:pop 2.4s ease-in-out infinite}.spark.s1{left:26px;top:28px}.spark.s2{right:34px;top:30px;animation-delay:.5s}.spark.s3{right:60px;bottom:34px;animation-delay:1s}
+    @keyframes pop{0%,100%{transform:scale(.9) rotate(0); opacity:.78}50%{transform:scale(1.2) rotate(10deg); opacity:1}}
+    .controls{
+      margin:22px 0; display:grid; grid-template-columns:1.15fr 1fr 1fr auto; gap:14px; align-items:end;
+      background:#fff; border-radius:30px; padding:18px; box-shadow:var(--shadow); border:3px solid rgba(20,100,255,.08)
+    }
+    label{display:block; margin-bottom:7px; text-transform:uppercase; letter-spacing:.55px; font-size:.88rem; color:var(--dark); font-weight:1000}
+    select,input[type="range"],input[type="text"],textarea{
+      width:100%; border:2px solid #d8e6ff; border-radius:18px; background:#f8fbff; color:var(--ink); padding:13px 14px; font-size:1rem; font-weight:900; font-family:inherit;
+    }
+    .test-btn,.reset,.print,.ghost-btn{
+      border:none; border-radius:18px; padding:14px 18px; color:#fff; cursor:pointer; font-weight:1000; font-size:1rem; background:linear-gradient(135deg,var(--orange),#ffb347); box-shadow:0 8px 0 rgba(255,138,0,.22); white-space:nowrap;
+    }
+    .status{grid-column:1/-1; background:#eef6ff; border:2px dashed #bfdbfe; border-radius:20px; padding:12px 16px; font-weight:900; color:#344054}
+    .student-strip{display:grid; grid-template-columns:1fr auto auto; gap:12px; align-items:end; margin:18px 0; background:rgba(255,255,255,.85); padding:16px; border-radius:28px; box-shadow:var(--shadow)}
+    .mini-score{display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:flex-end}.score-pill{background:#fff; border:2px solid #d8e6ff; border-radius:999px; padding:11px 14px; font-weight:1000; color:var(--dark)}
+    .tabs{display:flex; flex-wrap:wrap; gap:12px; margin:22px 0; position:sticky; top:0; z-index:5; padding:12px 0; backdrop-filter:blur(10px)}
+    .tab{border:none; border-radius:22px; background:#fff; color:var(--dark); font-weight:1000; padding:14px 16px; font-size:.98rem; box-shadow:0 10px 22px rgba(7,31,82,.12); cursor:pointer; transition:.2s}
+    .tab:hover{transform:translateY(-2px)}.tab.active{background:linear-gradient(135deg,var(--blue),var(--purple)); color:#fff; transform:translateY(-3px)}
+    .panel{display:none}.panel.active{display:block; animation:fadeUp .28s ease both}@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    .section-title{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin:28px 0 16px}
+    h2{font-size:clamp(1.8rem,3.4vw,3.2rem); color:var(--dark); margin:0; line-height:1.02; letter-spacing:-1px}.score-box{background:#fff; color:var(--dark); border-radius:20px; padding:12px 16px; font-weight:1000; box-shadow:var(--shadow); white-space:nowrap}
+    .instructions{background:#fff; border-left:12px solid var(--yellow); border-radius:24px; padding:16px 20px; font-size:1.12rem; font-weight:900; color:#344054; box-shadow:var(--shadow); margin-bottom:20px}
+    .pedagogy{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:20px}.tip{background:#fff; border-radius:24px; padding:16px; box-shadow:var(--shadow); border:2px solid rgba(20,100,255,.08); font-weight:900}.tip b{color:var(--dark)}
+    .grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px}.grid.one{grid-template-columns:1fr}
+    .card{background:#fff; border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); border:3px solid rgba(20,100,255,.08); position:relative; overflow:hidden}
+    .card:before{content:""; position:absolute; width:92px; height:92px; right:-24px; top:-24px; background:rgba(255,216,77,.42); border-radius:50%}.card>*{position:relative; z-index:1}
+    .card-header{display:grid; grid-template-columns:1fr auto; align-items:center; gap:12px; margin-bottom:12px}.number{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--yellow),#fff2a6);color:#3d2900;font-size:1.35rem;font-weight:1000;box-shadow:0 6px 0 rgba(255,138,0,.25);margin-bottom:8px}.situation{font-size:1.24rem;font-weight:1000;color:var(--dark);margin:0}.small{font-size:.96rem;color:var(--muted);font-weight:900;margin-top:5px}
+    .play{border:none;background:linear-gradient(135deg,var(--green),#20d489);color:#fff;border-radius:18px;padding:14px 16px;font-size:1.05rem;font-weight:1000;cursor:pointer;box-shadow:0 8px 0 rgba(18,183,106,.22);min-width:140px}.play:active,.test-btn:active,.check:active,.ghost-btn:active{transform:translateY(3px);box-shadow:none}
+    .dialogue-box,.remember{background:#f8fbff;border:2px dashed #bfdbfe;border-radius:22px;padding:14px 16px;font-size:1.05rem;line-height:1.55;font-weight:900;color:#344054;margin:12px 0}.remember{background:#fff8dc;border-color:#ffe38f}.remember b{color:#9a5b00}.prompt{font-size:1.14rem;font-weight:1000;color:var(--dark);margin:10px 0 8px}
+    .options{display:grid; gap:10px; margin-top:12px}.option{width:100%; text-align:left; border:2px solid #d8e6ff; border-radius:18px; background:#f8fbff; padding:14px 16px; color:var(--ink); font-weight:1000; font-size:1.04rem; cursor:pointer; transition:.15s}.option:hover{transform:translateY(-1px);border-color:var(--blue)}.option.correct{background:#e9fff3;border-color:var(--green);color:#046b3b}.option.wrong{background:#fff0f0;border-color:var(--red);color:#9b1510}.option:disabled{cursor:not-allowed; opacity:.9}.option.chosen{outline:4px solid rgba(20,100,255,.14)}
+    .type-area{display:grid; gap:10px; margin-top:12px}.type-area textarea{min-height:96px; resize:vertical; line-height:1.45}.check{border:none;border-radius:18px;padding:14px 18px;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;font-size:1.05rem;font-weight:1000;cursor:pointer;box-shadow:0 8px 0 rgba(20,100,255,.20)}
+    .feedback{display:none;margin-top:12px;border-radius:18px;padding:14px 16px;font-size:1rem;font-weight:1000}.feedback.show{display:block}.feedback.good{background:#e9fff3;color:#046b3b}.feedback.bad{background:#fff0f0;color:#9b1510}.feedback.neutral{background:#eef6ff;color:#17366f}.answer{display:block;margin-top:8px;color:#0b2f7a;font-weight:1000}.card.win{animation:winPulse .55s ease}.card.shake{animation:shake .36s ease}@keyframes winPulse{50%{transform:scale(1.015); box-shadow:0 20px 45px rgba(18,183,106,.28)}}@keyframes shake{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-3px)}}
+    .word-bank{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}.word{background:#eef4ff;border:2px solid #d8e6ff;color:var(--dark);border-radius:999px;padding:9px 12px;font-weight:1000}.mini-report{background:linear-gradient(135deg,#fff,#f2f7ff);border-radius:30px;padding:22px;box-shadow:var(--shadow);margin-top:18px}.report-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.report-card{background:#fff;border-radius:24px;padding:18px;box-shadow:0 10px 22px rgba(7,31,82,.10);font-weight:1000}.big-number{font-size:2.4rem;color:var(--blue);display:block}.progress-outer{height:18px;background:#e8efff;border-radius:999px;overflow:hidden;margin-top:14px}.progress-inner{height:100%;width:0%;background:linear-gradient(90deg,var(--green),var(--blue));transition:width .35s ease}.footer-note{text-align:center;color:#475467;font-weight:900;margin:28px 0 8px}.print{background:#111827;box-shadow:0 8px 0 rgba(0,0,0,.15)}.ghost-btn{background:linear-gradient(135deg,#111827,#344054);box-shadow:0 8px 0 rgba(0,0,0,.14)}
+    .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:99}.confetti span{position:absolute;top:-20px;font-size:1.4rem;animation:fall 1.4s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(480deg);opacity:0}}
+    @media(max-width:920px){.hero,.controls,.student-strip{grid-template-columns:1fr}.grid,.pedagogy,.report-grid{grid-template-columns:1fr}.section-title{flex-direction:column;align-items:flex-start}.card-header{grid-template-columns:1fr}.play{width:100%}.tabs{position:static}.mini-score{justify-content:flex-start}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <span class="kicker">A1–A2 Mega Review • Listening Lab</span>
+        <h1>Grammar Quest</h1>
+        <p class="subtitle">A dynamic review platform to help students remember past forms, future predictions, quantities, comparisons, and real English sentences through listening, writing, and comprehension challenges.</p>
+        <div class="badge-row">
+          <span class="badge">Listen</span><span class="badge">Remember</span><span class="badge">Type</span><span class="badge">Understand</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Grammar quest map">
+        <span class="spark s1">⭐</span><span class="spark s2">🚀</span><span class="spark s3">🎧</span>
+        <div class="map-card">
+          <div class="map-title">Choose your grammar path</div>
+          <div class="path">
+            <div class="station">Past<br>Simple</div>
+            <div class="station">Used<br>to</div>
+            <div class="station">Was /<br>Were</div>
+            <div class="station">Some /<br>Any</div>
+            <div class="station">How much<br>How many</div>
+            <div class="station">Will /<br>Going to</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div><label for="voiceSelect">English voice</label><select id="voiceSelect"></select></div>
+      <div><label for="rateSelect">Speed</label><select id="rateSelect"><option value="0.72">Very slow - 0.72</option><option value="0.82" selected>Classroom clear - 0.82</option><option value="0.95">Almost normal - 0.95</option><option value="1.05">Normal - 1.05</option></select></div>
+      <div><label for="volumeRange">Volume</label><input id="volumeRange" type="range" min="0.2" max="1" value="1" step="0.1"></div>
+      <button class="test-btn" id="testAudioBtn">Initialize / Test audio</button>
+      <div class="status" id="audioStatus">Click “Initialize / Test audio” before class. Then choose the clearest English voice available.</div>
+    </section>
+
+    <section class="student-strip">
+      <div><label for="studentName">Student / group name</label><input id="studentName" type="text" placeholder="Write student or group name..."></div>
+      <div class="mini-score"><span class="score-pill">Total: <span id="totalScoreTop">0</span> / <span id="totalPossibleTop">0</span></span><span class="score-pill">Grade: <span id="gradeTop">0.0</span> / 5.0</span></div>
+      <button class="print" onclick="window.print()">Print / Save PDF</button>
+    </section>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="warmup">Warm-up</button>
+      <button class="tab" data-tab="detective">1. Grammar Detective</button>
+      <button class="tab" data-tab="sentence">2. Catch the Sentence</button>
+      <button class="tab" data-tab="typing">3. Type What You Hear</button>
+      <button class="tab" data-tab="meaning">4. Understand the Scene</button>
+      <button class="tab" data-tab="race">5. Grammar Race</button>
+      <button class="tab" data-tab="speaking">Speaking Cards</button>
+      <button class="tab" data-tab="report">Progress</button>
+    </div>
+
+    <section id="warmup" class="panel active">
+      <div class="section-title"><h2>Warm-up: activate the memory</h2></div>
+      <div class="instructions">Use this first. Students do not need to explain grammar rules perfectly; they only need to remember what each grammar point is useful for.</div>
+      <div class="pedagogy">
+        <div class="tip"><b>Past simple</b><br>Finished action: yesterday, last week, two days ago.</div>
+        <div class="tip"><b>Used to</b><br>Past habit that is not true now.</div>
+        <div class="tip"><b>Past continuous</b><br>Long action interrupted by a short action.</div>
+        <div class="tip"><b>Some / Any</b><br>Some: positive, offers, requests. Any: negatives and most questions.</div>
+        <div class="tip"><b>How much / How many</b><br>Much for uncountable. Many for countable plural.</div>
+        <div class="tip"><b>Will / Going to</b><br>Will: opinion. Going to: evidence or plan.</div>
+      </div>
+      <div id="warmupGrid" class="grid"></div>
+    </section>
+
+    <section id="detective" class="panel">
+      <div class="section-title"><h2>1. Grammar Detective</h2><div class="score-box">Score: <span id="detectiveScore">0</span> / <span id="detectiveTotal">0</span></div></div>
+      <div class="instructions">Students listen and identify the grammar topic. This checks if they understand the function of the sentence, not only isolated words.</div>
+      <div id="detectiveGrid" class="grid"></div>
+    </section>
+
+    <section id="sentence" class="panel">
+      <div class="section-title"><h2>2. Catch the exact sentence</h2><div class="score-box">Score: <span id="sentenceScore">0</span> / <span id="sentenceTotal">0</span></div></div>
+      <div class="instructions">Students hear a sentence and choose the exact version. The options are similar, so they must listen for grammar details.</div>
+      <div id="sentenceGrid" class="grid"></div>
+    </section>
+
+    <section id="typing" class="panel">
+      <div class="section-title"><h2>3. Type what you hear</h2><div class="score-box">Score: <span id="typingScore">0</span> / <span id="typingTotal">0</span></div></div>
+      <div class="instructions">Capital letters and punctuation are not strict. The platform accepts the sentence when the key message is clear.</div>
+      <div id="typingGrid" class="grid"></div>
+    </section>
+
+    <section id="meaning" class="panel">
+      <div class="section-title"><h2>4. Understand the scene</h2><div class="score-box">Score: <span id="meaningScore">0</span> / <span id="meaningTotal">0</span></div></div>
+      <div class="instructions">Students listen to a mini-scene and write the answer. This verifies real comprehension.</div>
+      <div id="meaningGrid" class="grid"></div>
+    </section>
+
+    <section id="race" class="panel">
+      <div class="section-title"><h2>5. Grammar Race</h2><div class="score-box">Score: <span id="raceScore">0</span> / <span id="raceTotal">0</span></div></div>
+      <div class="instructions">Fast final review. Choose the best option and read the reminder after each answer.</div>
+      <div id="raceGrid" class="grid"></div>
+    </section>
+
+    <section id="speaking" class="panel">
+      <div class="section-title"><h2>Speaking cards: use it, do not just remember it</h2></div>
+      <div class="instructions">Students choose a card, listen to the model, and answer orally. The teacher can ask one extra question to make it more natural.</div>
+      <div id="speakingGrid" class="grid"></div>
+    </section>
+
+    <section id="report" class="panel">
+      <div class="section-title"><h2>Progress report</h2></div>
+      <div class="mini-report">
+        <p class="subtitle">Use this at the end of class to see which area needs reinforcement.</p>
+        <div class="report-grid">
+          <div class="report-card">Detective<span class="big-number"><span id="rDetective">0</span>/<span id="rDetectiveTotal">0</span></span></div>
+          <div class="report-card">Exact Sentence<span class="big-number"><span id="rSentence">0</span>/<span id="rSentenceTotal">0</span></span></div>
+          <div class="report-card">Typing<span class="big-number"><span id="rTyping">0</span>/<span id="rTypingTotal">0</span></span></div>
+          <div class="report-card">Scene Understanding<span class="big-number"><span id="rMeaning">0</span>/<span id="rMeaningTotal">0</span></span></div>
+          <div class="report-card">Grammar Race<span class="big-number"><span id="rRace">0</span>/<span id="rRaceTotal">0</span></span></div>
+          <div class="report-card">Final Grade<span class="big-number"><span id="gradeReport">0.0</span>/5.0</span></div>
+        </div>
+        <div class="progress-outer"><div class="progress-inner" id="progressBar"></div></div>
+        <p id="diagnosticText" class="dialogue-box">Start the challenges to generate a diagnostic comment.</p>
+        <button class="reset" onclick="resetProgress()">Reset progress</button>
+      </div>
+    </section>
+
+    <p class="footer-note">Recommended browser: Chrome or Edge. Use classroom speed 0.82 for A1/A2 students, then move to 0.95 or 1.05.</p>
+  </main>
+  <div class="confetti" id="confetti"></div>
+
+<script>
+const TOPICS = [
+  "Past Simple", "Was / Were", "Used to", "Past Continuous", "Some / Any", "How much / How many", "Countable / Uncountable", "Comparatives / Superlatives", "Will / Going to"
+];
+const topicReminders = {
+  "Past Simple":"Finished action in the past: yesterday, last week, two days ago.",
+  "Was / Were":"Past form of verb to be: I/he/she/it was; you/we/they were.",
+  "Used to":"Past habit or state that is no longer true now.",
+  "Past Continuous":"Long action in progress in the past: was/were + verb-ing.",
+  "Some / Any":"Some is common in positives, offers and requests. Any is common in negatives and questions.",
+  "How much / How many":"How much = uncountable. How many = countable plural.",
+  "Countable / Uncountable":"Countable nouns can be counted. Uncountable nouns do not usually have plural forms.",
+  "Comparatives / Superlatives":"Comparative compares two. Superlative compares one with a group.",
+  "Will / Going to":"Will is often opinion or prediction. Going to is evidence or plan."
+};
+
+const warmupPrompts = [
+  {emoji:"⏰", title:"Past Simple", text:"Say one thing you did yesterday."},
+  {emoji:"📸", title:"Used to", text:"Say one thing you used to do when you were younger."},
+  {emoji:"🌦️", title:"Was / Were", text:"Say where you were last weekend."},
+  {emoji:"📞", title:"Interrupted Action", text:"Say one action with: I was ... when ..."},
+  {emoji:"🛒", title:"Some / Any", text:"Ask for something in a store using some or any."},
+  {emoji:"🥛", title:"How much / How many", text:"Ask about milk, apples, water, or eggs."},
+  {emoji:"🚲", title:"Comparisons", text:"Compare two objects in the classroom."},
+  {emoji:"🚀", title:"Future", text:"Make one prediction about life in 20 years."}
+];
+
+const detectiveItems = [
+  {audio:"They visited the museum yesterday.", situation:"Listen for time words.", correct:"Past Simple"},
+  {audio:"She was tired after the football game.", situation:"Past form of to be.", correct:"Was / Were"},
+  {audio:"I used to ride my bike to school when I was a child.", situation:"A past habit that changed.", correct:"Used to"},
+  {audio:"I was studying when my phone rang.", situation:"A long action interrupted by a short action.", correct:"Past Continuous"},
+  {audio:"There aren't any apples in the basket.", situation:"Negative quantity sentence.", correct:"Some / Any"},
+  {audio:"How much water do we need for the trip?", situation:"Question about quantity.", correct:"How much / How many"},
+  {audio:"Rice is uncountable in English.", situation:"Noun category.", correct:"Countable / Uncountable"},
+  {audio:"The blue bike is bigger than the red bike.", situation:"Comparing two things.", correct:"Comparatives / Superlatives"},
+  {audio:"I think robots will help people in the future.", situation:"Future prediction.", correct:"Will / Going to"},
+  {audio:"Look at those clouds. It is going to rain.", situation:"Future with evidence.", correct:"Will / Going to"}
+];
+
+const sentenceItems = [
+  {audio:"She used to play tennis every weekend.", situation:"Used to", correct:"She used to play tennis every weekend.", options:["She used to play tennis every weekend.","She use to play tennis every weekend.","She played tennis every weekend now.","She used tennis every weekend."], remember:topicReminders["Used to"]},
+  {audio:"We were watching TV when the lights went out.", situation:"Past continuous", correct:"We were watching TV when the lights went out.", options:["We were watching TV when the lights went out.","We watched TV when the lights were going out.","We was watching TV when the lights went out.","We were watch TV when the lights went out."], remember:topicReminders["Past Continuous"]},
+  {audio:"There isn't any milk in the fridge.", situation:"Some / Any", correct:"There isn't any milk in the fridge.", options:["There isn't any milk in the fridge.","There isn't some milk in the fridge.","There aren't any milk in the fridge.","There is any milk in the fridge."], remember:topicReminders["Some / Any"]},
+  {audio:"How many eggs did you buy yesterday?", situation:"How much / How many", correct:"How many eggs did you buy yesterday?", options:["How many eggs did you buy yesterday?","How much eggs did you buy yesterday?","How many egg did you buy yesterday?","How much eggs do you bought yesterday?"], remember:topicReminders["How much / How many"]},
+  {audio:"This city is more expensive than my town.", situation:"Comparative", correct:"This city is more expensive than my town.", options:["This city is more expensive than my town.","This city is expensiver than my town.","This city is the more expensive my town.","This city is most expensive than my town."], remember:topicReminders["Comparatives / Superlatives"]},
+  {audio:"I think people will travel to Mars in the future.", situation:"Future prediction", correct:"I think people will travel to Mars in the future.", options:["I think people will travel to Mars in the future.","I think people are going travel to Mars in the future.","I think people will to travel to Mars in the future.","I think people traveled to Mars in the future."], remember:topicReminders["Will / Going to"]},
+  {audio:"My friends were at the supermarket last Friday.", situation:"Was / Were", correct:"My friends were at the supermarket last Friday.", options:["My friends were at the supermarket last Friday.","My friends was at the supermarket last Friday.","My friends are at the supermarket last Friday.","My friends were in the supermarket tomorrow."], remember:topicReminders["Was / Were"]},
+  {audio:"He didn't finish his homework last night.", situation:"Past simple negative", correct:"He didn't finish his homework last night.", options:["He didn't finish his homework last night.","He didn't finished his homework last night.","He doesn't finished his homework last night.","He not finish his homework last night."], remember:topicReminders["Past Simple"]}
+];
+
+const typingItems = [
+  {audio:"I used to live in a small village.", answer:"I used to live in a small village.", situation:"Type a used to sentence.", keys:["used","to","live","small","village"], reminder:topicReminders["Used to"]},
+  {audio:"She was cooking when her friend arrived.", answer:"She was cooking when her friend arrived.", situation:"Type an interrupted action.", keys:["was","cooking","when","friend","arrived"], reminder:topicReminders["Past Continuous"]},
+  {audio:"There are some sandwiches on the table.", answer:"There are some sandwiches on the table.", situation:"Type a quantity sentence.", keys:["some","sandwiches","table"], reminder:topicReminders["Some / Any"]},
+  {audio:"How much sugar do we need for the cake?", answer:"How much sugar do we need for the cake?", situation:"Type a question.", keys:["how","much","sugar","cake"], reminder:topicReminders["How much / How many"]},
+  {audio:"The movie was more interesting than the book.", answer:"The movie was more interesting than the book.", situation:"Type a comparative sentence.", keys:["movie","more","interesting","than","book"], reminder:topicReminders["Comparatives / Superlatives"]},
+  {audio:"Look at the traffic. We are going to be late.", answer:"Look at the traffic. We are going to be late.", situation:"Type a future sentence with evidence.", keys:["traffic","going","to","late"], reminder:topicReminders["Will / Going to"]},
+  {audio:"Did they travel to Italy last summer?", answer:"Did they travel to Italy last summer?", situation:"Type a past simple question.", keys:["did","travel","italy","last","summer"], reminder:topicReminders["Past Simple"]},
+  {audio:"We weren't in class yesterday.", answer:"We weren't in class yesterday.", situation:"Type a was/were negative sentence.", keys:["we","weren't","class","yesterday"], reminder:topicReminders["Was / Were"]}
+];
+
+const meaningItems = [
+  {audio:"When I was a child, I used to play outside every afternoon, but now I usually stay home and study.", situation:"Mini-scene 1: Childhood habit", question:"What did the person use to do?", keys:["play","outside","afternoon"], sample:"The person used to play outside every afternoon.", reminder:"Listen for repeated past habits. Used to shows that the habit changed."},
+  {audio:"Yesterday, Laura bought five apples, two sandwiches, and a bottle of water at the supermarket.", situation:"Mini-scene 2: Shopping", question:"How many apples did Laura buy?", keys:["five","apples","5"], sample:"She bought five apples.", reminder:"How many is used with plural countable nouns like apples."},
+  {audio:"Tom was riding his bike in the park when it started to rain.", situation:"Mini-scene 3: Interrupted action", question:"What was Tom doing when it started to rain?", keys:["riding","bike","park"], sample:"He was riding his bike in the park.", reminder:"The long action is was riding; the short interruption is it started to rain."},
+  {audio:"The red bag is cheaper than the black bag, but the black bag is the most elegant one in the store.", situation:"Mini-scene 4: Comparison", question:"Which bag is cheaper?", keys:["red","bag"], sample:"The red bag is cheaper.", reminder:"Cheaper than compares two things. The most elegant compares one with the whole group."},
+  {audio:"Look at the dark clouds. I think it is going to rain, so I will take my umbrella.", situation:"Mini-scene 5: Future", question:"Why is the person going to take an umbrella?", keys:["rain","clouds","umbrella"], sample:"Because it is going to rain / because there are dark clouds.", reminder:"Going to is used because there is evidence: dark clouds."},
+  {audio:"There isn't any bread at home, but there is some rice and a lot of fruit.", situation:"Mini-scene 6: Food at home", question:"What food is not at home?", keys:["bread"], sample:"There isn't any bread at home.", reminder:"Any is common in negative sentences."}
+];
+
+const raceItems = [
+  {situation:"Choose the correct past simple sentence.", question:"They ____ the game last night.", correct:"won", options:["won","win","winned","winning"], remember:"Win is irregular: win → won."},
+  {situation:"Choose the correct used to form.", question:"Did you ____ walk to school?", correct:"use to", options:["use to","used to","using to","uses to"], remember:"In questions: Did + subject + use to + base verb."},
+  {situation:"Choose the correct past continuous form.", question:"I ____ dinner when you called.", correct:"was cooking", options:["was cooking","were cooking","cooked","was cook"], remember:"I/he/she/it + was + verb-ing."},
+  {situation:"Choose some or any.", question:"Do you have ____ cheese?", correct:"any", options:["any","some","many","a"], remember:"Any is common in questions."},
+  {situation:"Choose how much or how many.", question:"____ money do you have?", correct:"How much", options:["How much","How many","How some","How any"], remember:"Money is uncountable in English."},
+  {situation:"Choose the correct article.", question:"She ate ____ orange.", correct:"an", options:["an","a","some","any"], remember:"Use an before vowel sounds."},
+  {situation:"Choose the correct comparative.", question:"This exercise is ____ than the first one.", correct:"easier", options:["easier","more easy","easiest","the easiest"], remember:"Easy → easier. Change y to i and add -er."},
+  {situation:"Choose will or going to.", question:"Look! The glass is falling. It ____ break.", correct:"is going to", options:["is going to","will","used to","was"], remember:"Use going to when there is present evidence."},
+  {situation:"Choose was or were.", question:"My parents ____ happy with the news.", correct:"were", options:["were","was","are","is"], remember:"They / We / You / plural nouns use were."},
+  {situation:"Choose the correct superlative.", question:"This is ____ restaurant in town.", correct:"the best", options:["the best","better","gooder","best than"], remember:"Good → better → the best."}
+];
+
+const speakingItems = [
+  {title:"Past Simple", audio:"Yesterday, I visited my cousin and watched a movie.", prompt:"Tell your partner two things you did yesterday."},
+  {title:"Used to", audio:"When I was younger, I used to play outside after school.", prompt:"Tell your partner one thing you used to do but do not do now."},
+  {title:"Past Continuous", audio:"I was studying when my phone rang.", prompt:"Create one sentence with: I was ... when ..."},
+  {title:"Food quantities", audio:"I need some rice, two apples, and a bottle of water.", prompt:"Make a small shopping list using some, any, much, or many."},
+  {title:"Comparison", audio:"My city is smaller than Bogotá, but it is more peaceful.", prompt:"Compare your city with another city."},
+  {title:"Future prediction", audio:"I think technology will change education, and students are going to use more digital tools.", prompt:"Make one future prediction with will and one with going to."}
+];
+
+let voices=[];
+let scores={detective:0,sentence:0,typing:0,meaning:0,race:0};
+let answered={detective:new Set(),sentence:new Set(),typing:new Set(),meaning:new Set(),race:new Set()};
+
+function setStatus(msg){document.getElementById("audioStatus").textContent=msg;}
+function shuffle(array){const arr=[...array]; for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]];} return arr;}
+function escapeHTML(str){return String(str).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");}
+function normalizeText(str){return (str||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’]/g,"'").replace(/[^a-z0-9\s']/g," ").replace(/\s+/g," ").trim();}
+function similarity(a,b){
+  const aa=normalizeText(a).split(" ").filter(Boolean), bb=normalizeText(b).split(" ").filter(Boolean);
+  if(!aa.length||!bb.length)return 0;
+  let matches=0; const used=new Set();
+  aa.forEach(word=>{const idx=bb.findIndex((w,i)=>!used.has(i)&&w===word); if(idx>=0){matches++; used.add(idx);}});
+  return matches/Math.max(aa.length,bb.length);
+}
+function keywordCheck(input, keys){
+  const text=normalizeText(input).replace(/werent/g,"weren't").replace(/didnt/g,"didn't").replace(/isnt/g,"isn't").replace(/arent/g,"aren't");
+  return (keys||[]).every(k=>text.includes(normalizeText(k)));
+}
+function stopSpeech(){try{speechSynthesis.cancel(); speechSynthesis.resume();}catch(e){}}
+function loadVoices(){
+  if(!("speechSynthesis" in window)){setStatus("This browser does not support speech synthesis. Please use Chrome or Edge."); return;}
+  const all=speechSynthesis.getVoices();
+  const english=all.filter(v=>/^en[-_]/i.test(v.lang)||/english/i.test(v.name));
+  voices=english.length?english:all;
+  const select=document.getElementById("voiceSelect"); const old=select.value; select.innerHTML="";
+  if(!voices.length){const opt=document.createElement("option"); opt.value=""; opt.textContent="Loading voices... click Test audio"; select.appendChild(opt); return;}
+  voices.forEach((v,i)=>{const opt=document.createElement("option"); opt.value=i; opt.textContent=`${v.name} (${v.lang})`; select.appendChild(opt);});
+  const preferred=voices.findIndex(v=>/jenny|aria|guy|google us english|samantha|daniel|microsoft/i.test(v.name)&&/^en[-_]/i.test(v.lang));
+  if(old && voices[Number(old)]) select.value=old; else if(preferred>=0) select.value=preferred;
+  setStatus("Audio voices loaded. Click a Play button or test the audio.");
+}
+function speak(text){
+  if(!("speechSynthesis" in window)){setStatus("Audio not supported. Please use Chrome or Edge."); return;}
+  if(!voices.length) loadVoices(); stopSpeech();
+  setTimeout(()=>{
+    try{
+      const u=new SpeechSynthesisUtterance(String(text)); const selected=voices[Number(document.getElementById("voiceSelect").value)];
+      if(selected){u.voice=selected; u.lang=selected.lang;} else {u.lang="en-US";}
+      u.rate=Number(document.getElementById("rateSelect").value); u.volume=Number(document.getElementById("volumeRange").value); u.pitch=1;
+      u.onstart=()=>setStatus("Playing audio..."); u.onend=()=>setStatus("Audio ready.");
+      u.onerror=(event)=>{const err=(event&&event.error)?event.error:"unknown"; if(err==="interrupted"||err==="canceled"||err==="cancelled")return; setStatus("Audio issue. Click Initialize / Test audio or choose another English voice.");};
+      speechSynthesis.speak(u); setTimeout(()=>{try{if(speechSynthesis.paused)speechSynthesis.resume();}catch(e){}},250);
+    }catch(e){setStatus("Audio could not start. Click Initialize / Test audio.");}
+  },100);
+}
+function cardHeader(number,situation,audio){
+  const header=document.createElement("div"); header.className="card-header";
+  const left=document.createElement("div");
+  left.innerHTML=`<div class="number">${number}</div><p class="situation">${escapeHTML(situation)}</p><div class="small">Listen first. Then answer.</div>`;
+  const btn=document.createElement("button"); btn.className="play"; btn.type="button"; btn.textContent="▶ Play Audio"; btn.addEventListener("click",()=>speak(audio));
+  header.append(left,btn); return header;
+}
+function makeFeedback(){const fb=document.createElement("div"); fb.className="feedback"; return fb;}
+function renderWarmup(){
+  const grid=document.getElementById("warmupGrid"); grid.innerHTML="";
+  warmupPrompts.forEach((item,idx)=>{
+    const card=document.createElement("div"); card.className="card";
+    card.innerHTML=`<div class="number">${idx+1}</div><p class="situation">${item.emoji} ${escapeHTML(item.title)}</p><div class="dialogue-box">${escapeHTML(item.text)}</div><button class="ghost-btn" type="button">Play model prompt</button>`;
+    card.querySelector("button").addEventListener("click",()=>speak(item.text));
+    grid.appendChild(card);
+  });
+}
+function renderChoiceActivity(gridId, items, scoreKey, totalSpan, reportTotalSpan, mode){
+  const grid=document.getElementById(gridId); grid.innerHTML="";
+  items.forEach((item,idx)=>{
+    const card=document.createElement("div"); card.className="card"; card.appendChild(cardHeader(idx+1,item.situation,item.audio));
+    const q=document.createElement("div"); q.className="prompt"; q.textContent = mode==="detective" ? "Which grammar topic is this?" : (item.question || item.prompt || "Choose the correct answer."); card.appendChild(q);
+    const options = mode==="detective" ? shuffle([item.correct, ...shuffle(TOPICS.filter(t=>t!==item.correct)).slice(0,3)]) : shuffle(item.options);
+    const box=document.createElement("div"); box.className="options";
+    options.forEach(optText=>{
+      const btn=document.createElement("button"); btn.className="option"; btn.type="button"; btn.textContent=optText;
+      btn.addEventListener("click",()=>{
+        if(answered[scoreKey].has(idx)) return;
+        answered[scoreKey].add(idx); btn.classList.add("chosen");
+        const correct=item.correct; const isCorrect=optText===correct;
+        if(isCorrect) scores[scoreKey]++;
+        box.querySelectorAll(".option").forEach(b=>{b.disabled=true; if(b.textContent===correct)b.classList.add("correct"); else if(b===btn)b.classList.add("wrong");});
+        const fb=card.querySelector(".feedback"); card.classList.add(isCorrect?"win":"shake");
+        fb.className=`feedback show ${isCorrect?"good":"bad"}`;
+        const remember=item.remember || topicReminders[correct] || "Read the sentence again and connect meaning with grammar.";
+        fb.innerHTML=isCorrect?`Correct. You caught the grammar function.<span class="answer">Remember: ${escapeHTML(remember)}</span>`:`Not yet. Correct answer: <span class="answer">${escapeHTML(correct)}</span><span class="answer">Remember: ${escapeHTML(remember)}</span>`;
+        updateScores(); if(isCorrect) celebrate(8);
+      });
+      box.appendChild(btn);
+    });
+    card.append(box,makeFeedback()); grid.appendChild(card);
+  });
+  document.getElementById(totalSpan).textContent=items.length; document.getElementById(reportTotalSpan).textContent=items.length;
+}
+function renderTyping(){
+  const grid=document.getElementById("typingGrid"); grid.innerHTML="";
+  typingItems.forEach((item,idx)=>{
+    const card=document.createElement("div"); card.className="card"; card.appendChild(cardHeader(idx+1,item.situation,item.audio));
+    const reminder=document.createElement("div"); reminder.className="remember"; reminder.innerHTML=`<b>Grammar clue:</b> ${escapeHTML(item.reminder)}`; card.appendChild(reminder);
+    const area=document.createElement("div"); area.className="type-area";
+    area.innerHTML=`<textarea id="typeInput${idx}" placeholder="Type the sentence here. Capital letters and punctuation do not matter."></textarea><button class="check" type="button">Check answer</button>`;
+    area.querySelector("button").addEventListener("click",()=>checkTyping(idx));
+    area.querySelector("textarea").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.ctrlKey)checkTyping(idx);});
+    card.append(area,makeFeedback()); grid.appendChild(card);
+  });
+  document.getElementById("typingTotal").textContent=typingItems.length; document.getElementById("rTypingTotal").textContent=typingItems.length;
+}
+function checkTyping(idx){
+  if(answered.typing.has(idx))return; const item=typingItems[idx]; const input=document.getElementById(`typeInput${idx}`);
+  const isCorrect=similarity(input.value,item.answer)>=.76 || keywordCheck(input.value,item.keys);
+  answered.typing.add(idx); input.disabled=true; input.parentElement.querySelector("button").disabled=true;
+  if(isCorrect) scores.typing++;
+  const card=input.closest(".card"); card.classList.add(isCorrect?"win":"shake"); const fb=card.querySelector(".feedback");
+  fb.className=`feedback show ${isCorrect?"good":"bad"}`;
+  fb.innerHTML=isCorrect?`Correct. The key message is clear.<span class="answer">Model: ${escapeHTML(item.answer)}</span>`:`Try to listen for the key words next time.<span class="answer">Model: ${escapeHTML(item.answer)}</span>`;
+  updateScores(); if(isCorrect) celebrate(8);
+}
+function renderMeaning(){
+  const grid=document.getElementById("meaningGrid"); grid.innerHTML="";
+  meaningItems.forEach((item,idx)=>{
+    const card=document.createElement("div"); card.className="card"; card.appendChild(cardHeader(idx+1,item.situation,item.audio));
+    const q=document.createElement("div"); q.className="dialogue-box"; q.innerHTML=`<strong>Question:</strong> ${escapeHTML(item.question)}`; card.appendChild(q);
+    const area=document.createElement("div"); area.className="type-area";
+    area.innerHTML=`<textarea id="meaningInput${idx}" placeholder="Write a short answer. Example: She bought five apples."></textarea><button class="check" type="button">Check understanding</button>`;
+    area.querySelector("button").addEventListener("click",()=>checkMeaning(idx));
+    card.append(area,makeFeedback()); grid.appendChild(card);
+  });
+  document.getElementById("meaningTotal").textContent=meaningItems.length; document.getElementById("rMeaningTotal").textContent=meaningItems.length;
+}
+function checkMeaning(idx){
+  if(answered.meaning.has(idx))return; const item=meaningItems[idx]; const input=document.getElementById(`meaningInput${idx}`);
+  const isCorrect=keywordCheck(input.value,item.keys);
+  answered.meaning.add(idx); input.disabled=true; input.parentElement.querySelector("button").disabled=true;
+  if(isCorrect) scores.meaning++;
+  const card=input.closest(".card"); card.classList.add(isCorrect?"win":"shake"); const fb=card.querySelector(".feedback");
+  fb.className=`feedback show ${isCorrect?"good":"bad"}`;
+  fb.innerHTML=isCorrect?`Correct. You understood the scene.<span class="answer">Possible answer: ${escapeHTML(item.sample)}</span><span class="answer">Memory note: ${escapeHTML(item.reminder)}</span>`:`Not yet. Listen again and focus on the main idea.<span class="answer">Possible answer: ${escapeHTML(item.sample)}</span><span class="answer">Memory note: ${escapeHTML(item.reminder)}</span>`;
+  updateScores(); if(isCorrect) celebrate(8);
+}
+function renderRace(){
+  const grid=document.getElementById("raceGrid"); grid.innerHTML="";
+  raceItems.forEach((item,idx)=>{
+    const card=document.createElement("div"); card.className="card";
+    card.innerHTML=`<div class="number">${idx+1}</div><p class="situation">${escapeHTML(item.situation)}</p><div class="dialogue-box">${escapeHTML(item.question)}</div>`;
+    const box=document.createElement("div"); box.className="options";
+    shuffle(item.options).forEach(optText=>{
+      const btn=document.createElement("button"); btn.className="option"; btn.type="button"; btn.textContent=optText;
+      btn.addEventListener("click",()=>{
+        if(answered.race.has(idx))return; answered.race.add(idx); const isCorrect=optText===item.correct; if(isCorrect)scores.race++;
+        box.querySelectorAll(".option").forEach(b=>{b.disabled=true; if(b.textContent===item.correct)b.classList.add("correct"); else if(b===btn)b.classList.add("wrong");});
+        const fb=card.querySelector(".feedback"); card.classList.add(isCorrect?"win":"shake"); fb.className=`feedback show ${isCorrect?"good":"bad"}`;
+        fb.innerHTML=isCorrect?`Correct.<span class="answer">Remember: ${escapeHTML(item.remember)}</span>`:`Not yet. Correct answer: <span class="answer">${escapeHTML(item.correct)}</span><span class="answer">Remember: ${escapeHTML(item.remember)}</span>`;
+        updateScores(); if(isCorrect) celebrate(6);
+      });
+      box.appendChild(btn);
+    });
+    card.append(box,makeFeedback()); grid.appendChild(card);
+  });
+  document.getElementById("raceTotal").textContent=raceItems.length; document.getElementById("rRaceTotal").textContent=raceItems.length;
+}
+function renderSpeaking(){
+  const grid=document.getElementById("speakingGrid"); grid.innerHTML="";
+  speakingItems.forEach((item,idx)=>{
+    const card=document.createElement("div"); card.className="card"; card.appendChild(cardHeader(idx+1,item.title,item.audio));
+    const box=document.createElement("div"); box.className="dialogue-box"; box.innerHTML=`<strong>Model:</strong> ${escapeHTML(item.audio)}<br><strong>Your turn:</strong> ${escapeHTML(item.prompt)}`;
+    card.appendChild(box); grid.appendChild(card);
+  });
+}
+function updateScores(){
+  const total=scores.detective+scores.sentence+scores.typing+scores.meaning+scores.race;
+  const possible=detectiveItems.length+sentenceItems.length+typingItems.length+meaningItems.length+raceItems.length;
+  const grade=possible?Math.max(0,(total/possible*5)).toFixed(1):"0.0";
+  document.getElementById("detectiveScore").textContent=scores.detective; document.getElementById("sentenceScore").textContent=scores.sentence; document.getElementById("typingScore").textContent=scores.typing; document.getElementById("meaningScore").textContent=scores.meaning; document.getElementById("raceScore").textContent=scores.race;
+  document.getElementById("rDetective").textContent=scores.detective; document.getElementById("rSentence").textContent=scores.sentence; document.getElementById("rTyping").textContent=scores.typing; document.getElementById("rMeaning").textContent=scores.meaning; document.getElementById("rRace").textContent=scores.race;
+  document.getElementById("totalScoreTop").textContent=total; document.getElementById("totalPossibleTop").textContent=possible; document.getElementById("gradeTop").textContent=grade; document.getElementById("gradeReport").textContent=grade;
+  document.getElementById("progressBar").style.width=(possible?Math.round(total/possible*100):0)+"%";
+  const diag=document.getElementById("diagnosticText");
+  if(total===0) diag.textContent="Start the challenges to generate a diagnostic comment.";
+  else if(Number(grade)>=4.2) diag.textContent="Excellent comprehension. The student recognizes grammar meaning, catches details, and can write key sentences.";
+  else if(Number(grade)>=3.4) diag.textContent="Good progress. Reinforce typing accuracy and the difference between similar grammar forms.";
+  else if(Number(grade)>=2.5) diag.textContent="Basic comprehension is emerging. Repeat the listening activities at a slower speed and review the memory notes.";
+  else diag.textContent="Needs guided reinforcement. Start again with the warm-up and ask the student to repeat the model sentences aloud.";
+}
+function resetProgress(){
+  if(!confirm("Reset all progress?"))return; stopSpeech(); scores={detective:0,sentence:0,typing:0,meaning:0,race:0}; answered={detective:new Set(),sentence:new Set(),typing:new Set(),meaning:new Set(),race:new Set()}; initActivities(); updateScores(); setStatus("Progress reset. Audio ready.");
+}
+function celebrate(amount=10){
+  const box=document.getElementById("confetti"); const icons=["⭐","🎧","🚀","✅","✨","🎉"];
+  for(let i=0;i<amount;i++){const s=document.createElement("span"); s.textContent=icons[Math.floor(Math.random()*icons.length)]; s.style.left=Math.random()*100+"vw"; s.style.animationDelay=(Math.random()*.35)+"s"; box.appendChild(s); setTimeout(()=>s.remove(),1800);}
+}
+function initActivities(){
+  renderWarmup();
+  renderChoiceActivity("detectiveGrid", detectiveItems, "detective", "detectiveTotal", "rDetectiveTotal", "detective");
+  renderChoiceActivity("sentenceGrid", sentenceItems, "sentence", "sentenceTotal", "rSentenceTotal", "sentence");
+  renderTyping(); renderMeaning(); renderRace(); renderSpeaking();
+}
+document.querySelectorAll(".tab").forEach(tab=>tab.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active")); document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  tab.classList.add("active"); document.getElementById(tab.dataset.tab).classList.add("active"); stopSpeech();
+}));
+document.getElementById("testAudioBtn").addEventListener("click",()=>{loadVoices(); speak("Hello. This is the audio test for Grammar Quest. Listen, remember, type, and understand.");});
+document.getElementById("voiceSelect").addEventListener("change",()=>speak("Voice selected. Ready for Grammar Quest."));
+initActivities(); updateScores();
+if("speechSynthesis" in window){loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; setTimeout(loadVoices,500); setTimeout(loadVoices,1500); setTimeout(loadVoices,3000);} else setStatus("This browser does not support speech synthesis. Please use Chrome or Edge.");
+</script>
+</body>
+</html>
